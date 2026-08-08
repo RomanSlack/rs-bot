@@ -1,0 +1,11 @@
+{
+  "prompt": "Dramatic anime-realistic cloudscape skybox, towering cumulonimbus clouds in the style of Makoto Shinkai meets photoreal, deep vivid blue sky, warm golden and soft pink rim light catching the cloud tops, cool shadowed cloud undersides for contrast, volumetric, cinematic, ultra-detailed, painterly yet realistic, high dynamic range, clean uncluttered composition, no ground, no horizon, no objects, seamless sky filling the whole frame, epic and eye-catching but with darker areas so a subject reads clearly against it",
+  "model": "gpt-image-2",
+  "provider": "openai",
+  "size": "1024x1024",
+  "quality": "high",
+  "transparent": false,
+  "refs": [],
+  "filename": "dramatic_anime-realistic_cloudscape_skybox_towering_cumuloni_0.png",
+  "generated_at": "2026-08-07T11:14:38"
+}

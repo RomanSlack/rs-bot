@@ -8,13 +8,28 @@ os.environ.setdefault("MUJOCO_GL", "egl")
 import subprocess
 from pathlib import Path
 
+from pathlib import Path as _P
+
 import mujoco
 import numpy as np
+
+import src.rsbot.model as model
+model.SKYBOX_FILE = os.path.abspath("renders/sky/cubemap_cross.png")
+model.SKYBOX_GRID = "3 4"
+model.SKYBOX_LAYOUT = ".U..LFRB.D.."
+
+from screen_lib import make_wordmark, FaceScreen, orient_screen, upload_screen
+_dd = _P("renders/decal"); _dd.mkdir(exist_ok=True, parents=True)
+make_wordmark("RS-BOT", _dd / "word.png", _dd / "word_r.png")
+model.DECAL_FILES = (os.path.abspath(_dd / "word.png"),
+                     os.path.abspath(_dd / "word_r.png"))
+model.SCREEN_TEX = (256, 256)
 
 from src.rsbot.model import load, ROLL_FOOT
 from src.rsbot.sim import CTRL_HZ, obs
 from src.rsbot.balance import pitch_from_quat
 from src.rsbot.transition import DeployMachine, DeployCfg, NAMES, WHEEL, STAND
+from render_lib import apply_skin, hide_human
 from fitcheck import pose as kpose
 
 W = H = 900
@@ -22,12 +37,11 @@ FPS = 30
 V, YAW = 0.42, 0.70                 # cruise speed, yaw rate -> circle ~0.6 m radius
 
 m, d = load(meshes=True)
-hb = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, "human")
-for i in range(m.ngeom):
-    if hb >= 0 and m.geom_bodyid[i] == hb:
-        m.geom_rgba[i] = [0, 0, 0, 0]
+apply_skin(m, "anduril")
+hide_human(m)
 m.vis.global_.offwidth = W
 m.vis.global_.offheight = H
+face = FaceScreen(*model.SCREEN_TEX)
 
 # --- start already in FOOT mode ---
 kpose(m, d, "foot")
@@ -74,6 +88,7 @@ for k in range(int(duration / m.opt.timestep)):
     mujoco.mj_step(m, d)
 
     if k % frame_every == 0:
+        upload_screen(m, renderer, orient_screen(face.frame(t)))
         cam.lookat[:] = [d.xpos[torso][0], d.xpos[torso][1], 0.16]
         cam.azimuth = az0 + 20.0 * np.sin(t * 0.5)
         cam.elevation = -11

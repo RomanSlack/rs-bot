@@ -120,6 +120,15 @@ class Sim:
                 "standing": self.mach.state == STAND,
             }
 
+    # Hooks for subclasses (e.g. serve_course). No-ops here so the plain sim is
+    # unchanged. _pre_step runs inside the lock just before each mj_step;
+    # _on_render runs before each frame is drawn.
+    def _pre_step(self):
+        pass
+
+    def _on_render(self, renderer):
+        pass
+
     def run(self):
         renderer = mujoco.Renderer(self.m, H, W)
         next_frame = time.perf_counter()
@@ -140,6 +149,7 @@ class Sim:
                 if self.d.time < self.shove_until:
                     self.d.xfrc_applied[self.torso, 0] = self.shove / 0.010
 
+                self._pre_step()
                 mujoco.mj_step(self.m, self.d)
                 self.k += 1
 
@@ -158,6 +168,7 @@ class Sim:
                         self.cam.lookat[0] = self.d.xpos[self.torso][0] + self.pan[0]
                         self.cam.lookat[1] = self.d.xpos[self.torso][1]
                         self.cam.lookat[2] = 0.20 + self.pan[1]
+                    self._on_render(renderer)
                     renderer.update_scene(self.d, camera=self.cam)
                     rgb = renderer.render()
                 buf = io.BytesIO()

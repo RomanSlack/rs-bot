@@ -1,0 +1,11 @@
+{
+  "prompt": "Equirectangular 360-degree sky panorama for a skybox, dramatic anime-realistic clouds in the style of Makoto Shinkai meets photoreal, deep vivid blue sky at the top fading to soft bright cloud layers near the horizon, towering cumulus, warm golden and pink light, volumetric, cinematic, ultra detailed, seamless horizontal wraparound edges, full sky dome, no ground, no objects, high dynamic range, epic but with darker blue areas for contrast",
+  "model": "gpt-image-2",
+  "provider": "openai",
+  "size": "1536x1024",
+  "quality": "high",
+  "transparent": false,
+  "refs": [],
+  "filename": "equirectangular_360-degree_sky_panorama_for_a_skybox_dramati_0.png",
+  "generated_at": "2026-08-07T11:23:10"
+}
